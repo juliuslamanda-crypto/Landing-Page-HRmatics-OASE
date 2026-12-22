@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'HRmatics - Aplikasi HRIS & Payroll Terintegrasi | PT Informatics OASE',
+  description = 'HRmatics adalah aplikasi HRIS dan penggajian (payroll) terintegrasi dari PT Informatics OASE. Kelola absensi, cuti, payroll otomatis, ESS, hingga LMS dalam satu platform.',
+  canonical = 'https://hrmatics.id/',
+} = Astro.props;
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'HRmatics',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web, Android, iOS',
+      description:
+        'Aplikasi HRIS dan manajemen SDM terintegrasi dari PT Informatics OASE untuk absensi, payroll otomatis, Employee Self-Service, dan manajemen kinerja.',
+      provider: {
+        '@type': 'Organization',
+        name: 'PT Informatics OASE',
+        url: 'https://ioase.com',
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Apa itu HRmatics?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'HRmatics adalah aplikasi kepegawaian dan manajemen sumber daya manusia (HRIS) terintegrasi yang dikembangkan oleh PT Informatics OASE untuk menyederhanakan dan mengotomatisasi proses HR perusahaan.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Paket apa saja yang tersedia di HRmatics?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'HRmatics menyediakan tiga paket utama: Basic (manajemen organisasi, karyawan, absensi, payroll, ESS, mobile app), Professional (ditambah Performance Management), dan Enterprise (ditambah rekrutmen, kompetensi, compliance, career planning, K3, dan LMS).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Apakah HRmatics mendukung aplikasi mobile untuk karyawan?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ya, HRmatics dilengkapi Employee Self-Service (ESS) dan aplikasi mobile sehingga karyawan dapat melakukan absensi, pengajuan cuti, dan melihat slip gaji langsung dari smartphone.',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="HRmatics, aplikasi HRIS, software HR Indonesia, sistem penggajian otomatis, payroll Indonesia, Employee Self Service, PT Informatics OASE"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="HRmatics" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body class="bg-white text-slate-800 antialiased">
+    <slot />
+  </body>
+</html>
